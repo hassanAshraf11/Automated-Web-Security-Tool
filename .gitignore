@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test & tool caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime scan outputs (examples live in samples/)
+reports/
+
+# Ephemeral lab keys/certs & local overrides
+*.pem
+*.key
+.env
+.DS_Store
+targets.txt
+allowlist.txt

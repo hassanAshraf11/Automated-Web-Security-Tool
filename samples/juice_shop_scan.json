@@ -1,0 +1,152 @@
+{
+  "scan_metadata": {
+    "tool": "web-sec-checker",
+    "version": "0.1.0",
+    "timestamp_utc": "2026-12-11T23:14:25+00:00",
+    "targets_scanned": [
+      "http://127.0.0.1:3000/",
+      "http://127.0.0.1:3000/rest/admin/application-version"
+    ],
+    "summary": {
+      "Info": 4,
+      "Low": 4,
+      "Medium": 2,
+      "High": 0,
+      "total_findings": 10,
+      "errors": 0
+    }
+  },
+  "findings": [
+    {
+      "target_url": "http://127.0.0.1:3000/",
+      "check_id": "TLS-HTTPS-REDIRECT",
+      "category": "tls",
+      "title": "HTTP Endpoint Does Not Redirect to HTTPS",
+      "finding_type": "transport_risk",
+      "severity": "Medium",
+      "confidence": "Confirmed",
+      "evidence": "HTTP request to http://127.0.0.1:3000/ remained on cleartext HTTP (final URL: http://127.0.0.1:3000/).",
+      "remediation": "Configure a permanent 301/308 redirect from HTTP to HTTPS and enable HSTS.",
+      "manual_verification_required": true,
+      "manual_verification_note": "Confirm whether an HTTPS listener exists for this service in the deployment environment."
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/",
+      "check_id": "HDR-CORS-WILDCARD",
+      "category": "headers",
+      "title": "Permissive Wildcard CORS Header (Access-Control-Allow-Origin: *)",
+      "finding_type": "weak_configuration",
+      "severity": "Low",
+      "confidence": "Confirmed",
+      "evidence": "Access-Control-Allow-Origin: *",
+      "remediation": "Restrict Access-Control-Allow-Origin to explicit trusted origins if the endpoint serves non-public or sensitive data.",
+      "manual_verification_required": true,
+      "manual_verification_note": "Public static assets may intentionally allow '*'; confirm whether sensitive or authenticated endpoints expose wildcard/reflected CORS."
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/",
+      "check_id": "HDR-CSP",
+      "category": "headers",
+      "title": "Missing Content-Security-Policy (CSP) Header",
+      "finding_type": "missing_control",
+      "severity": "Low",
+      "confidence": "Confirmed",
+      "evidence": "Response from http://127.0.0.1:3000/ did not include a Content-Security-Policy header.",
+      "remediation": "Define a restrictive Content-Security-Policy (e.g., default-src 'self'; object-src 'none'; base-uri 'self').",
+      "manual_verification_required": true,
+      "manual_verification_note": "Missing CSP is a defense-in-depth gap; verify separately whether any XSS injection vector exists."
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/",
+      "check_id": "HDR-PERMS",
+      "category": "headers",
+      "title": "Missing Permissions-Policy Header",
+      "finding_type": "missing_control",
+      "severity": "Info",
+      "confidence": "Confirmed",
+      "evidence": "Response from http://127.0.0.1:3000/ used deprecated Feature-Policy (payment 'self') without Permissions-Policy.",
+      "remediation": "Define a minimal Permissions-Policy disabling unused browser APIs (e.g., geolocation=(), camera=(), microphone=()).",
+      "manual_verification_required": false,
+      "manual_verification_note": ""
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/",
+      "check_id": "HDR-REFERRER",
+      "category": "headers",
+      "title": "Missing Referrer-Policy Header",
+      "finding_type": "missing_control",
+      "severity": "Info",
+      "confidence": "Confirmed",
+      "evidence": "Response from http://127.0.0.1:3000/ did not include a Referrer-Policy header.",
+      "remediation": "Add 'Referrer-Policy: strict-origin-when-cross-origin' or 'no-referrer'.",
+      "manual_verification_required": false,
+      "manual_verification_note": ""
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/rest/admin/application-version",
+      "check_id": "TLS-HTTPS-REDIRECT",
+      "category": "tls",
+      "title": "HTTP Endpoint Does Not Redirect to HTTPS",
+      "finding_type": "transport_risk",
+      "severity": "Medium",
+      "confidence": "Confirmed",
+      "evidence": "HTTP request to http://127.0.0.1:3000/rest/admin/application-version remained on cleartext HTTP (final URL: http://127.0.0.1:3000/rest/admin/application-version).",
+      "remediation": "Configure a permanent 301/308 redirect from HTTP to HTTPS and enable HSTS.",
+      "manual_verification_required": true,
+      "manual_verification_note": "Confirm whether an HTTPS listener exists for this service in the deployment environment."
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/rest/admin/application-version",
+      "check_id": "HDR-CORS-WILDCARD",
+      "category": "headers",
+      "title": "Permissive Wildcard CORS Header (Access-Control-Allow-Origin: *)",
+      "finding_type": "weak_configuration",
+      "severity": "Low",
+      "confidence": "Confirmed",
+      "evidence": "Access-Control-Allow-Origin: *",
+      "remediation": "Restrict Access-Control-Allow-Origin to explicit trusted origins if the endpoint serves non-public or sensitive data.",
+      "manual_verification_required": true,
+      "manual_verification_note": "Public static assets may intentionally allow '*'; confirm whether sensitive or authenticated endpoints expose wildcard/reflected CORS."
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/rest/admin/application-version",
+      "check_id": "HDR-CSP",
+      "category": "headers",
+      "title": "Missing Content-Security-Policy (CSP) Header",
+      "finding_type": "missing_control",
+      "severity": "Low",
+      "confidence": "Confirmed",
+      "evidence": "Response from http://127.0.0.1:3000/rest/admin/application-version did not include a Content-Security-Policy header.",
+      "remediation": "Define a restrictive Content-Security-Policy (e.g., default-src 'self'; object-src 'none'; base-uri 'self').",
+      "manual_verification_required": true,
+      "manual_verification_note": "Missing CSP is a defense-in-depth gap; verify separately whether any XSS injection vector exists."
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/rest/admin/application-version",
+      "check_id": "HDR-PERMS",
+      "category": "headers",
+      "title": "Missing Permissions-Policy Header",
+      "finding_type": "missing_control",
+      "severity": "Info",
+      "confidence": "Confirmed",
+      "evidence": "Response from http://127.0.0.1:3000/rest/admin/application-version used deprecated Feature-Policy (payment 'self') without Permissions-Policy.",
+      "remediation": "Define a minimal Permissions-Policy disabling unused browser APIs (e.g., geolocation=(), camera=(), microphone=()).",
+      "manual_verification_required": false,
+      "manual_verification_note": ""
+    },
+    {
+      "target_url": "http://127.0.0.1:3000/rest/admin/application-version",
+      "check_id": "HDR-REFERRER",
+      "category": "headers",
+      "title": "Missing Referrer-Policy Header",
+      "finding_type": "missing_control",
+      "severity": "Info",
+      "confidence": "Confirmed",
+      "evidence": "Response from http://127.0.0.1:3000/rest/admin/application-version did not include a Referrer-Policy header.",
+      "remediation": "Add 'Referrer-Policy: strict-origin-when-cross-origin' or 'no-referrer'.",
+      "manual_verification_required": false,
+      "manual_verification_note": ""
+    }
+  ],
+  "errors": []
+}
